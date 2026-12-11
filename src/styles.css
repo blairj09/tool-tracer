@@ -1,4 +1,6 @@
-/* Theming: ToolTrace ships neutral and reads the open tool contract (--tool-*).
+/* Internal variables use a tt- prefix so they never collide with names a host
+   theme defines, such as --muted or --focus.
+   Theming: ToolTrace ships neutral and reads the open tool contract (--tool-*).
    A host restyles it by loading a sheet that sets those variables. index.html
    links /brand/brand.css, which jamesblair.me serves when it proxies the tool
    and which 404s elsewhere, leaving these neutral defaults.
@@ -40,31 +42,31 @@
   }
 }
 :root {
-  --bg: var(--tool-bg, var(--n-bg));
-  --text: var(--tool-fg, var(--n-fg));
-  --muted: var(--tool-muted, var(--n-muted));
-  --surface: var(--tool-card, var(--n-card));
-  --surface-2: var(--tool-surface, var(--n-surface));
-  --border: var(--tool-line, var(--n-line));
-  --border-strong: var(--tool-field-line, var(--tool-line, var(--n-field-line)));
+  --tt-bg: var(--tool-bg, var(--n-bg));
+  --tt-text: var(--tool-fg, var(--n-fg));
+  --tt-muted: var(--tool-muted, var(--n-muted));
+  --tt-surface: var(--tool-card, var(--n-card));
+  --tt-surface-2: var(--tool-surface, var(--n-surface));
+  --tt-border: var(--tool-line, var(--n-line));
+  --tt-border-strong: var(--tool-field-line, var(--tool-line, var(--n-field-line)));
   /* Strong neutral fill for secondary actions. */
-  --accent: var(--text);
-  --accent-hover: var(--muted);
+  --tt-accent: var(--tt-text);
+  --tt-accent-hover: var(--tt-muted);
   /* The main action. One per view. */
-  --action: var(--tool-accent, var(--n-accent));
-  --action-fg: var(--tool-accent-fg, var(--n-accent-fg));
-  --action-line: var(--tool-accent-line, var(--n-accent-line));
-  --action-hover: var(--tool-accent-hover, var(--n-accent-hover));
-  --selected: color-mix(in srgb, var(--action) 22%, var(--surface));
-  --danger: var(--tool-danger, var(--n-danger));
-  --danger-soft: color-mix(in srgb, var(--danger) 12%, var(--surface));
-  --success: var(--n-success);
-  --success-soft: color-mix(in srgb, var(--success) 12%, var(--surface));
-  --focus: var(--tool-focus, var(--n-focus));
-  --focus-offset: var(--tool-focus-offset, 3px);
-  --radius: var(--tool-radius, 6px);
-  --radius-lg: var(--tool-radius, 8px);
-  --shadow-sm: none;
+  --tt-action: var(--tool-accent, var(--n-accent));
+  --tt-action-fg: var(--tool-accent-fg, var(--n-accent-fg));
+  --tt-action-line: var(--tool-accent-line, var(--n-accent-line));
+  --tt-action-hover: var(--tool-accent-hover, var(--n-accent-hover));
+  --tt-selected: color-mix(in srgb, var(--tt-action) 22%, var(--tt-surface));
+  --tt-danger: var(--tool-danger, var(--n-danger));
+  --tt-danger-soft: color-mix(in srgb, var(--tt-danger) 12%, var(--tt-surface));
+  --tt-success: var(--n-success);
+  --tt-success-soft: color-mix(in srgb, var(--tt-success) 12%, var(--tt-surface));
+  --tt-focus: var(--tool-focus, var(--n-focus));
+  --tt-focus-offset: var(--tool-focus-offset, 3px);
+  --tt-radius: var(--tool-radius, 6px);
+  --tt-radius-lg: var(--tool-radius, 8px);
+  --tt-shadow-sm: none;
 
   font-family: var(--tool-font, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
   font-size: 14px;
@@ -88,8 +90,8 @@ body {
 }
 
 body {
-  background: var(--bg);
-  color: var(--text);
+  background: var(--tt-bg);
+  color: var(--tt-text);
 }
 
 button,
@@ -104,12 +106,12 @@ button {
 }
 
 a {
-  color: var(--text);
+  color: var(--tt-text);
 }
 
 ::selection {
-  background: var(--action);
-  color: var(--action-fg);
+  background: var(--tt-action);
+  color: var(--tt-action-fg);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -154,8 +156,8 @@ a {
   display: flex;
   align-items: center;
   padding: 0 1.25rem;
-  border-bottom: 1px solid var(--border);
-  background: var(--bg);
+  border-bottom: 1px solid var(--tt-border);
+  background: var(--tt-bg);
 }
 
 .app-header h1 {
@@ -170,9 +172,9 @@ a {
   justify-content: flex-end;
   gap: 0.35rem;
   padding: 0.4rem 1.25rem;
-  border-top: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--muted);
+  border-top: 1px solid var(--tt-border);
+  background: var(--tt-bg);
+  color: var(--tt-muted);
   font-size: 12px;
 }
 
@@ -182,18 +184,18 @@ a {
 }
 
 .app-credit a:hover {
-  color: var(--text);
+  color: var(--tt-text);
 }
 
 a:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: var(--focus-offset);
+  outline: 3px solid var(--tt-focus);
+  outline-offset: var(--tt-focus-offset);
 }
 
 .marker-badge {
   padding: 0.2rem 0.5rem;
-  border-radius: var(--radius);
-  background: var(--bg);
+  border-radius: var(--tt-radius);
+  background: var(--tt-bg);
 }
 
 /* --- Buttons --- */
@@ -201,17 +203,17 @@ a:focus-visible {
 .btn {
   height: 32px;
   padding: 0 0.85rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--text);
+  border: 1px solid var(--tt-border);
+  border-radius: var(--tt-radius);
+  background: var(--tt-surface);
+  color: var(--tt-text);
   font-size: 13px;
   transition: background-color 120ms, border-color 120ms, color 120ms;
 }
 
 .btn:hover {
-  border-color: var(--border-strong);
-  background: var(--bg);
+  border-color: var(--tt-border-strong);
+  background: var(--tt-bg);
 }
 
 .btn:disabled {
@@ -220,23 +222,23 @@ a:focus-visible {
 }
 
 .btn:disabled:hover {
-  background: var(--surface);
-  border-color: var(--border);
+  background: var(--tt-surface);
+  border-color: var(--tt-border);
 }
 
 .btn.primary {
-  background: var(--action);
-  border-color: var(--action-line);
-  color: var(--action-fg);
+  background: var(--tt-action);
+  border-color: var(--tt-action-line);
+  color: var(--tt-action-fg);
   font-weight: 500;
 }
 
 .btn.primary:hover {
-  background: var(--action-hover);
+  background: var(--tt-action-hover);
 }
 
 .btn.primary:disabled:hover {
-  background: var(--action);
+  background: var(--tt-action);
 }
 
 /* Tertiary text-only button: "Copy SVG", "Reset layout", "Use manual scale",
@@ -246,7 +248,7 @@ a:focus-visible {
   padding: 0 0.3rem;
   border: none;
   background: transparent;
-  color: var(--text);
+  color: var(--tt-text);
   font-size: 13px;
   font-weight: 500;
   text-decoration: underline;
@@ -256,7 +258,7 @@ a:focus-visible {
 }
 
 .link-btn:hover {
-  color: var(--text);
+  color: var(--tt-text);
   text-decoration-thickness: 2px;
   text-decoration: underline;
 }
@@ -271,8 +273,8 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 summary:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: var(--focus-offset);
+  outline: 3px solid var(--tt-focus);
+  outline-offset: var(--tt-focus-offset);
 }
 
 /* --- Toggle (pill) & Segmented control --- */
@@ -283,10 +285,10 @@ summary:focus-visible {
   justify-content: center;
   height: 24px;
   padding: 0 0.6rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--muted);
+  border-radius: var(--tt-radius);
+  border: 1px solid var(--tt-border);
+  background: var(--tt-surface);
+  color: var(--tt-muted);
   font-size: 12px;
   line-height: 1;
   white-space: nowrap;
@@ -295,18 +297,18 @@ summary:focus-visible {
 }
 
 .toggle:hover {
-  border-color: var(--border-strong);
+  border-color: var(--tt-border-strong);
 }
 
 .toggle-on {
-  background: var(--action);
-  border-color: var(--action-line);
-  color: var(--action-fg);
+  background: var(--tt-action);
+  border-color: var(--tt-action-line);
+  color: var(--tt-action-fg);
 }
 
 .toggle-on:hover {
-  background: var(--action-hover);
-  border-color: var(--action-line);
+  background: var(--tt-action-hover);
+  border-color: var(--tt-action-line);
 }
 
 .toggle:disabled {
@@ -316,8 +318,8 @@ summary:focus-visible {
 
 .segmented {
   display: inline-flex;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border: 1px solid var(--tt-border);
+  border-radius: var(--tt-radius);
   overflow: hidden;
 }
 
@@ -325,9 +327,9 @@ summary:focus-visible {
   height: 32px;
   padding: 0 0.75rem;
   border: none;
-  border-left: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--muted);
+  border-left: 1px solid var(--tt-border);
+  background: var(--tt-surface);
+  color: var(--tt-muted);
   font-size: 13px;
   transition: background-color 120ms, color 120ms;
 }
@@ -337,8 +339,8 @@ summary:focus-visible {
 }
 
 .segmented-option-active {
-  background: var(--action);
-  color: var(--action-fg);
+  background: var(--tt-action);
+  color: var(--tt-action-fg);
   font-weight: 600;
 }
 
@@ -368,9 +370,9 @@ summary:focus-visible {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  background: var(--tt-surface);
+  border: 1px solid var(--tt-border);
+  border-radius: var(--tt-radius-lg);
   overflow: hidden;
 }
 
@@ -382,9 +384,9 @@ summary:focus-visible {
   height: 34px;
   flex: 0 0 34px;
   padding: 0 0.75rem;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--tt-border);
   font-size: 12px;
-  color: var(--muted);
+  color: var(--tt-muted);
 }
 
 .pane-title-text {
@@ -409,8 +411,8 @@ summary:focus-visible {
   flex-wrap: wrap;
   gap: 0.6rem;
   padding: 0.6rem 0.75rem;
-  border-bottom: 1px solid var(--border);
-  background: var(--bg);
+  border-bottom: 1px solid var(--tt-border);
+  background: var(--tt-bg);
 }
 
 .capture-controls {
@@ -457,12 +459,12 @@ summary:focus-visible {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--text);
+  color: var(--tt-text);
 }
 
 .mode-bar-hint {
   font-size: 12px;
-  color: var(--muted);
+  color: var(--tt-muted);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -505,17 +507,17 @@ summary:focus-visible {
   height: 24px;
   min-width: 24px;
   padding: 0 0.4rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--text);
+  border: 1px solid var(--tt-border);
+  border-radius: var(--tt-radius);
+  background: var(--tt-surface);
+  color: var(--tt-text);
   font-size: 11px;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--tt-shadow-sm);
 }
 
 .zoom-btn:hover {
-  border-color: var(--border-strong);
-  background: var(--bg);
+  border-color: var(--tt-border-strong);
+  background: var(--tt-bg);
 }
 
 .zoom-btn-pct {
@@ -530,7 +532,7 @@ summary:focus-visible {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: var(--muted);
+  color: var(--tt-muted);
   padding: 2rem;
   text-align: left;
 }
@@ -538,7 +540,7 @@ summary:focus-visible {
 .viewer-empty-title {
   font-size: 15px;
   font-weight: 600;
-  color: var(--text);
+  color: var(--tt-text);
   margin: 0 0 0.75rem;
 }
 
@@ -546,7 +548,7 @@ summary:focus-visible {
   margin: 0;
   padding-left: 1.2rem;
   max-width: 32ch;
-  color: var(--muted);
+  color: var(--tt-muted);
 }
 
 .viewer-empty-steps li + li {
@@ -588,9 +590,9 @@ summary:focus-visible {
 .arrange-canvas-surface {
   width: 100%;
   height: 100%;
-  background-image: linear-gradient(45deg, var(--surface-2) 25%, transparent 25%),
-    linear-gradient(-45deg, var(--surface-2) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, var(--surface-2) 75%),
-    linear-gradient(-45deg, transparent 75%, var(--surface-2) 75%);
+  background-image: linear-gradient(45deg, var(--tt-surface-2) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--tt-surface-2) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, var(--tt-surface-2) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--tt-surface-2) 75%);
   background-size: 16px 16px;
   background-position: 0 0, 0 8px, 8px -8px, -8px 0;
 }
@@ -608,7 +610,7 @@ summary:focus-visible {
   align-items: center;
   justify-content: center;
   text-align: center;
-  color: var(--muted);
+  color: var(--tt-muted);
   font-size: 13px;
   margin: 0;
   padding: 1rem;
@@ -620,13 +622,13 @@ summary:focus-visible {
   top: 8px;
   z-index: 5;
   max-width: calc(100% - 16px);
-  background: var(--danger-soft);
-  color: var(--danger);
+  background: var(--tt-danger-soft);
+  color: var(--tt-danger);
   font-size: 12px;
   margin: 0;
   padding: 0.3rem 0.6rem;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
+  border-radius: var(--tt-radius);
+  box-shadow: var(--tt-shadow-sm);
 }
 
 /* --- Dock (bottom control strip) --- */
@@ -637,8 +639,8 @@ summary:focus-visible {
   display: grid;
   grid-template-columns: 1fr 1.2fr 1fr 1fr;
   gap: 0;
-  background: var(--surface);
-  border-top: 1px solid var(--border);
+  background: var(--tt-surface);
+  border-top: 1px solid var(--tt-border);
 }
 
 @media (max-width: 1099px) {
@@ -663,7 +665,7 @@ summary:focus-visible {
 }
 
 .dock-col + .dock-col {
-  border-left: 1px solid var(--border);
+  border-left: 1px solid var(--tt-border);
 }
 
 .cv-status {
@@ -675,13 +677,13 @@ summary:focus-visible {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--muted);
+  color: var(--tt-muted);
   margin: 0;
 }
 
 .hint {
   font-size: 13px;
-  color: var(--muted);
+  color: var(--tt-muted);
   margin: 0;
 }
 
@@ -691,7 +693,7 @@ summary:focus-visible {
 
 .muted-small {
   font-size: 12px;
-  color: var(--muted);
+  color: var(--tt-muted);
 }
 
 /* --- Status pills & lines --- */
@@ -700,23 +702,23 @@ summary:focus-visible {
   display: inline-block;
   font-size: 12px;
   padding: 0.3rem 0.6rem;
-  border-radius: var(--radius);
+  border-radius: var(--tt-radius);
   margin: 0;
 }
 
 .pill-good {
-  background: var(--success-soft);
-  color: var(--success);
+  background: var(--tt-success-soft);
+  color: var(--tt-success);
 }
 
 .pill-bad {
-  background: var(--danger-soft);
-  color: var(--danger);
+  background: var(--tt-danger-soft);
+  color: var(--tt-danger);
 }
 
 .pill-neutral {
-  background: var(--surface-2);
-  color: var(--muted);
+  background: var(--tt-surface-2);
+  color: var(--tt-muted);
 }
 
 .status-line {
@@ -724,7 +726,7 @@ summary:focus-visible {
   align-items: center;
   gap: 0.5rem;
   font-size: 13px;
-  color: var(--text);
+  color: var(--tt-text);
   margin: 0;
 }
 
@@ -733,19 +735,19 @@ summary:focus-visible {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--muted);
+  background: var(--tt-muted);
 }
 
 .status-dot-good {
-  background: var(--success);
+  background: var(--tt-success);
 }
 
 .status-dot-bad {
-  background: var(--danger);
+  background: var(--tt-danger);
 }
 
 .status-dot-muted {
-  background: var(--border);
+  background: var(--tt-border);
 }
 
 .status-manual-link {
@@ -760,15 +762,15 @@ summary:focus-visible {
   justify-content: space-between;
   gap: 0.75rem;
   font-size: 13px;
-  color: var(--text);
+  color: var(--tt-text);
 }
 
 .field-row select {
   height: 32px;
   padding: 0 0.5rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
+  border: 1px solid var(--tt-border);
+  border-radius: var(--tt-radius);
+  background: var(--tt-surface);
   font-size: 13px;
 }
 
@@ -796,11 +798,11 @@ summary:focus-visible {
 .field-row-checkbox input[type='checkbox'] {
   width: 15px;
   height: 15px;
-  accent-color: var(--accent);
+  accent-color: var(--tt-accent);
 }
 
 .field-label {
-  color: var(--text);
+  color: var(--tt-text);
   flex: 1 1 auto;
 }
 
@@ -811,7 +813,7 @@ summary:focus-visible {
 }
 
 .field-value {
-  color: var(--muted);
+  color: var(--tt-muted);
   font-variant-numeric: tabular-nums;
   font-size: 12px;
 }
@@ -827,11 +829,11 @@ summary:focus-visible {
   height: 32px;
   width: 80px;
   padding: 0 0.5rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border: 1px solid var(--tt-border);
+  border-radius: var(--tt-radius);
   font-size: 13px;
-  background: var(--surface);
-  color: var(--text);
+  background: var(--tt-surface);
+  color: var(--tt-text);
 }
 
 .field-number-sm {
@@ -847,18 +849,18 @@ summary:focus-visible {
 }
 
 .field-suffix {
-  color: var(--muted);
+  color: var(--tt-muted);
   font-size: 12px;
 }
 
 .field-readout {
   font-variant-numeric: tabular-nums;
-  color: var(--text);
+  color: var(--tt-text);
 }
 
 .field-range {
   width: 100%;
-  accent-color: var(--accent);
+  accent-color: var(--tt-accent);
 }
 
 /* --- Capture section --- */
@@ -890,18 +892,18 @@ summary:focus-visible {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  border: 1px dashed var(--border);
-  border-radius: var(--radius);
+  border: 1px dashed var(--tt-border);
+  border-radius: var(--tt-radius);
   padding: 0 0.75rem;
   cursor: pointer;
-  background: var(--bg);
+  background: var(--tt-bg);
   transition: border-color 120ms, background-color 120ms;
 }
 
 .uploader:hover,
 .uploader-drag {
-  border-color: var(--accent);
-  background: var(--selected);
+  border-color: var(--tt-accent);
+  background: var(--tt-selected);
 }
 
 .uploader-disabled {
@@ -925,7 +927,7 @@ summary:focus-visible {
 
 .uploader-label {
   font-size: 13px;
-  color: var(--muted);
+  color: var(--tt-muted);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -933,7 +935,7 @@ summary:focus-visible {
 
 .uploader-filename {
   font-size: 12px;
-  color: var(--text);
+  color: var(--tt-text);
   font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -943,14 +945,14 @@ summary:focus-visible {
 /* --- Advanced disclosure --- */
 
 .advanced {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--tt-border);
   padding-top: 0.5rem;
 }
 
 .advanced summary {
   font-size: 12px;
   font-weight: 600;
-  color: var(--muted);
+  color: var(--tt-muted);
   cursor: pointer;
   list-style: none;
   user-select: none;
@@ -1003,7 +1005,7 @@ summary:focus-visible {
   justify-content: space-between;
   gap: 0.5rem;
   padding-top: 0.4rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--tt-border);
 }
 
 /* --- Tools list --- */
@@ -1020,18 +1022,18 @@ summary:focus-visible {
   gap: 0.5rem;
   padding: 0.35rem 0.4rem;
   border: 1px solid transparent;
-  border-radius: var(--radius);
+  border-radius: var(--tt-radius);
   cursor: pointer;
   transition: background-color 120ms, border-color 120ms;
 }
 
 .tool-row:hover {
-  background: var(--bg);
+  background: var(--tt-bg);
 }
 
 .tool-row-selected {
-  border-color: var(--accent);
-  background: var(--selected);
+  border-color: var(--tt-accent);
+  background: var(--tt-selected);
 }
 
 .tool-color-dot {
@@ -1048,28 +1050,28 @@ summary:focus-visible {
   border: 1px solid transparent;
   background: transparent;
   font-size: 13px;
-  color: var(--text);
+  color: var(--tt-text);
   padding: 0.2rem 0.35rem;
-  border-radius: var(--radius);
+  border-radius: var(--tt-radius);
   transition: border-color 120ms, background-color 120ms;
 }
 
 .tool-row-name:hover,
 .component-row-name:hover {
-  background: var(--surface-2);
+  background: var(--tt-surface-2);
 }
 
 .tool-row-name:focus,
 .component-row-name:focus {
-  border-color: var(--border);
-  background: var(--surface);
+  border-color: var(--tt-border);
+  background: var(--tt-surface);
 }
 
 .tool-row-meta,
 .component-row-meta {
   flex: 0 0 auto;
   font-size: 12px;
-  color: var(--muted);
+  color: var(--tt-muted);
   white-space: nowrap;
 }
 
@@ -1081,9 +1083,9 @@ summary:focus-visible {
   align-items: center;
   justify-content: center;
   border: none;
-  border-radius: var(--radius);
+  border-radius: var(--tt-radius);
   background: transparent;
-  color: var(--muted);
+  color: var(--tt-muted);
   font-size: 16px;
   line-height: 1;
   padding: 0;
@@ -1100,8 +1102,8 @@ summary:focus-visible {
 }
 
 .row-remove-btn:hover {
-  background: var(--danger-soft);
-  color: var(--danger);
+  background: var(--tt-danger-soft);
+  color: var(--tt-danger);
 }
 
 @media (hover: none) {
@@ -1117,7 +1119,7 @@ summary:focus-visible {
   flex-direction: column;
   gap: 0.5rem;
   padding-top: 0.5rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--tt-border);
 }
 
 .components-title {
@@ -1125,7 +1127,7 @@ summary:focus-visible {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--muted);
+  color: var(--tt-muted);
   margin: 0;
 }
 
@@ -1141,18 +1143,18 @@ summary:focus-visible {
   gap: 0.4rem;
   padding: 0.3rem 0.4rem;
   border: 1px solid transparent;
-  border-radius: var(--radius);
+  border-radius: var(--tt-radius);
   cursor: pointer;
   transition: background-color 120ms, border-color 120ms;
 }
 
 .component-row:hover {
-  background: var(--bg);
+  background: var(--tt-bg);
 }
 
 .component-row-selected {
-  border-color: var(--success);
-  background: var(--success-soft);
+  border-color: var(--tt-success);
+  background: var(--tt-success-soft);
 }
 
 .component-row-clearance {
@@ -1161,10 +1163,10 @@ summary:focus-visible {
   height: 28px;
   font-size: 12px;
   padding: 0 0.3rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--text);
+  border: 1px solid var(--tt-border);
+  border-radius: var(--tt-radius);
+  background: var(--tt-surface);
+  color: var(--tt-text);
 }
 
 .component-row-error {
@@ -1185,9 +1187,9 @@ summary:focus-visible {
   flex-direction: column;
   gap: 0.5rem;
   padding: 0.6rem;
-  background: var(--bg);
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
+  background: var(--tt-bg);
+  border-radius: var(--tt-radius);
+  border: 1px solid var(--tt-border);
 }
 
 /* --- Arrange --- */
@@ -1215,7 +1217,7 @@ summary:focus-visible {
   align-items: center;
   gap: 0.5rem;
   padding-top: 0.4rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--tt-border);
 }
 
 .canvas-size-fields {
@@ -1225,7 +1227,7 @@ summary:focus-visible {
 }
 
 .canvas-size-x {
-  color: var(--muted);
+  color: var(--tt-muted);
   font-size: 12px;
 }
 
@@ -1236,9 +1238,9 @@ summary:focus-visible {
   flex-direction: column;
   gap: 0.5rem;
   padding: 0.6rem;
-  background: var(--bg);
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
+  background: var(--tt-bg);
+  border-radius: var(--tt-radius);
+  border: 1px solid var(--tt-border);
 }
 
 /* --- Export --- */
@@ -1258,7 +1260,7 @@ summary:focus-visible {
 
 .grid-field-label {
   font-size: 11px;
-  color: var(--muted);
+  color: var(--tt-muted);
 }
 
 .grid-field .field-number,
@@ -1285,8 +1287,8 @@ summary:focus-visible {
   align-items: flex-end;
   gap: 1rem;
   padding: 1rem 1.5rem;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  background: var(--tt-surface);
+  border-bottom: 1px solid var(--tt-border);
 }
 
 .template-controls .field {
@@ -1294,31 +1296,31 @@ summary:focus-visible {
   flex-direction: column;
   gap: 0.25rem;
   font-size: 13px;
-  color: var(--muted);
+  color: var(--tt-muted);
 }
 
 .template-controls select,
 .template-controls input[type='number'] {
   height: 32px;
   padding: 0 0.5rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border: 1px solid var(--tt-border);
+  border-radius: var(--tt-radius);
   font-size: 13px;
 }
 
 .template-loading,
 .template-error {
   padding: 2rem 1.5rem;
-  color: var(--muted);
+  color: var(--tt-muted);
 }
 
 .template-error {
-  color: var(--danger);
+  color: var(--tt-danger);
 }
 
 .template-print {
   margin: 1.5rem;
-  box-shadow: 0 0 0 1px var(--border);
+  box-shadow: 0 0 0 1px var(--tt-border);
   width: fit-content;
 }
 
