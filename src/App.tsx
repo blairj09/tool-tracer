@@ -968,6 +968,13 @@ function App() {
         onCopySvg={handleCopySvg}
         copyStatus={copyStatus}
       />
+      <footer className="app-credit">
+        <span>
+          Made by <a href="https://jamesblair.me/">James Blair</a>
+        </span>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/blairj09/tool-tracer">Source</a>
+      </footer>
     </div>
   )
 }

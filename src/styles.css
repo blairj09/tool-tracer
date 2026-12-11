@@ -1,19 +1,72 @@
+/* Theming: ToolTrace ships neutral and reads the open tool contract (--tool-*).
+   A host restyles it by loading a sheet that sets those variables. index.html
+   links /brand/brand.css, which jamesblair.me serves when it proxies the tool
+   and which 404s elsewhere, leaving these neutral defaults.
+   Outline colours in components/palette.ts stay distinct on purpose. */
 :root {
-  color-scheme: light;
-  --bg: #f6f7f8;
-  --surface: #ffffff;
-  --text: #111827;
-  --muted: #6b7280;
-  --border: #e5e7eb;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --success: #16a34a;
-  --danger: #dc2626;
-  --radius: 8px;
-  --radius-lg: 12px;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  color-scheme: light dark;
+  /* Neutral defaults, light */
+  --n-bg: #ffffff;
+  --n-fg: #1f2328;
+  --n-muted: #59636e;
+  --n-surface: #f6f8fa;
+  --n-card: #ffffff;
+  --n-line: #d1d9e0;
+  --n-field-line: #818b98;
+  --n-accent: #0969da;
+  --n-accent-fg: #ffffff;
+  --n-accent-line: #0550ae;
+  --n-accent-hover: #0860ca;
+  --n-danger: #cf222e;
+  --n-success: #1a7f37;
+  --n-focus: #0969da;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --n-bg: #0d1117;
+    --n-fg: #e6edf3;
+    --n-muted: #9198a1;
+    --n-surface: #151b23;
+    --n-card: #0d1117;
+    --n-line: #3d444d;
+    --n-field-line: #656c76;
+    --n-accent: #4493f8;
+    --n-accent-fg: #0d1117;
+    --n-accent-line: #1f6feb;
+    --n-accent-hover: #539bf5;
+    --n-danger: #f85149;
+    --n-success: #3fb950;
+    --n-focus: #4493f8;
+  }
+}
+:root {
+  --bg: var(--tool-bg, var(--n-bg));
+  --text: var(--tool-fg, var(--n-fg));
+  --muted: var(--tool-muted, var(--n-muted));
+  --surface: var(--tool-card, var(--n-card));
+  --surface-2: var(--tool-surface, var(--n-surface));
+  --border: var(--tool-line, var(--n-line));
+  --border-strong: var(--tool-field-line, var(--tool-line, var(--n-field-line)));
+  /* Strong neutral fill for secondary actions. */
+  --accent: var(--text);
+  --accent-hover: var(--muted);
+  /* The main action. One per view. */
+  --action: var(--tool-accent, var(--n-accent));
+  --action-fg: var(--tool-accent-fg, var(--n-accent-fg));
+  --action-line: var(--tool-accent-line, var(--n-accent-line));
+  --action-hover: var(--tool-accent-hover, var(--n-accent-hover));
+  --selected: color-mix(in srgb, var(--action) 22%, var(--surface));
+  --danger: var(--tool-danger, var(--n-danger));
+  --danger-soft: color-mix(in srgb, var(--danger) 12%, var(--surface));
+  --success: var(--n-success);
+  --success-soft: color-mix(in srgb, var(--success) 12%, var(--surface));
+  --focus: var(--tool-focus, var(--n-focus));
+  --focus-offset: var(--tool-focus-offset, 3px);
+  --radius: var(--tool-radius, 6px);
+  --radius-lg: var(--tool-radius, 8px);
+  --shadow-sm: none;
 
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--tool-font, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
   font-size: 14px;
   line-height: 1.4;
 }
@@ -51,7 +104,12 @@ button {
 }
 
 a {
-  color: var(--accent);
+  color: var(--text);
+}
+
+::selection {
+  background: var(--action);
+  color: var(--action-fg);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -64,7 +122,7 @@ a {
 
 .app-shell {
   display: grid;
-  grid-template-rows: 44px 1fr auto;
+  grid-template-rows: 48px 1fr auto auto;
   height: 100%;
 }
 
@@ -88,36 +146,53 @@ a {
   }
 }
 
-/* --- Header --- */
+/* --- Header and credit footer ---
+   The tool shows its own name only, never a host site's header. The footer
+   credits the author and links the source. */
 
 .app-header {
-  height: 44px;
-  flex: 0 0 44px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0 1rem;
+  padding: 0 1.25rem;
   border-bottom: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--bg);
 }
 
 .app-header h1 {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
   margin: 0;
   letter-spacing: -0.01em;
 }
 
-.app-header-actions {
+.app-credit {
   display: flex;
-  align-items: center;
-  gap: 0.75rem;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  padding: 0.4rem 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.app-credit a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.app-credit a:hover {
+  color: var(--text);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: var(--focus-offset);
 }
 
 .marker-badge {
   padding: 0.2rem 0.5rem;
-  border-radius: 999px;
+  border-radius: var(--radius);
   background: var(--bg);
 }
 
@@ -135,8 +210,8 @@ a {
 }
 
 .btn:hover {
-  border-color: #cbd5e1;
-  background: #f9fafb;
+  border-color: var(--border-strong);
+  background: var(--bg);
 }
 
 .btn:disabled {
@@ -150,19 +225,18 @@ a {
 }
 
 .btn.primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+  background: var(--action);
+  border-color: var(--action-line);
+  color: var(--action-fg);
+  font-weight: 500;
 }
 
 .btn.primary:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
+  background: var(--action-hover);
 }
 
 .btn.primary:disabled:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--action);
 }
 
 /* Tertiary text-only button: "Copy SVG", "Reset layout", "Use manual scale",
@@ -172,13 +246,18 @@ a {
   padding: 0 0.3rem;
   border: none;
   background: transparent;
-  color: var(--accent);
+  color: var(--text);
   font-size: 13px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
   transition: color 120ms;
 }
 
 .link-btn:hover {
-  color: var(--accent-hover);
+  color: var(--text);
+  text-decoration-thickness: 2px;
   text-decoration: underline;
 }
 
@@ -192,8 +271,8 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 summary:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+  outline: 3px solid var(--focus);
+  outline-offset: var(--focus-offset);
 }
 
 /* --- Toggle (pill) & Segmented control --- */
@@ -204,7 +283,7 @@ summary:focus-visible {
   justify-content: center;
   height: 24px;
   padding: 0 0.6rem;
-  border-radius: 999px;
+  border-radius: var(--radius);
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--muted);
@@ -216,18 +295,18 @@ summary:focus-visible {
 }
 
 .toggle:hover {
-  border-color: #cbd5e1;
+  border-color: var(--border-strong);
 }
 
 .toggle-on {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+  background: var(--action);
+  border-color: var(--action-line);
+  color: var(--action-fg);
 }
 
 .toggle-on:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
+  background: var(--action-hover);
+  border-color: var(--action-line);
 }
 
 .toggle:disabled {
@@ -258,8 +337,9 @@ summary:focus-visible {
 }
 
 .segmented-option-active {
-  background: var(--accent);
-  color: #fff;
+  background: var(--action);
+  color: var(--action-fg);
+  font-weight: 600;
 }
 
 /* --- Stage (photo + arrange panes) --- */
@@ -330,7 +410,7 @@ summary:focus-visible {
   gap: 0.6rem;
   padding: 0.6rem 0.75rem;
   border-bottom: 1px solid var(--border);
-  background: #fafbfc;
+  background: var(--bg);
 }
 
 .capture-controls {
@@ -377,7 +457,7 @@ summary:focus-visible {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--accent);
+  color: var(--text);
 }
 
 .mode-bar-hint {
@@ -426,7 +506,7 @@ summary:focus-visible {
   min-width: 24px;
   padding: 0 0.4rem;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius);
   background: var(--surface);
   color: var(--text);
   font-size: 11px;
@@ -434,8 +514,8 @@ summary:focus-visible {
 }
 
 .zoom-btn:hover {
-  border-color: #cbd5e1;
-  background: #f9fafb;
+  border-color: var(--border-strong);
+  background: var(--bg);
 }
 
 .zoom-btn-pct {
@@ -508,9 +588,9 @@ summary:focus-visible {
 .arrange-canvas-surface {
   width: 100%;
   height: 100%;
-  background-image: linear-gradient(45deg, #f4f5f6 25%, transparent 25%),
-    linear-gradient(-45deg, #f4f5f6 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #f4f5f6 75%),
-    linear-gradient(-45deg, transparent 75%, #f4f5f6 75%);
+  background-image: linear-gradient(45deg, var(--surface-2) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--surface-2) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, var(--surface-2) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--surface-2) 75%);
   background-size: 16px 16px;
   background-position: 0 0, 0 8px, 8px -8px, -8px 0;
 }
@@ -540,7 +620,7 @@ summary:focus-visible {
   top: 8px;
   z-index: 5;
   max-width: calc(100% - 16px);
-  background: #fef2f2;
+  background: var(--danger-soft);
   color: var(--danger);
   font-size: 12px;
   margin: 0;
@@ -620,22 +700,22 @@ summary:focus-visible {
   display: inline-block;
   font-size: 12px;
   padding: 0.3rem 0.6rem;
-  border-radius: 999px;
+  border-radius: var(--radius);
   margin: 0;
 }
 
 .pill-good {
-  background: #f0fdf4;
+  background: var(--success-soft);
   color: var(--success);
 }
 
 .pill-bad {
-  background: #fef2f2;
+  background: var(--danger-soft);
   color: var(--danger);
 }
 
 .pill-neutral {
-  background: #f3f4f6;
+  background: var(--surface-2);
   color: var(--muted);
 }
 
@@ -665,7 +745,7 @@ summary:focus-visible {
 }
 
 .status-dot-muted {
-  background: #d1d5db;
+  background: var(--border);
 }
 
 .status-manual-link {
@@ -814,14 +894,14 @@ summary:focus-visible {
   border-radius: var(--radius);
   padding: 0 0.75rem;
   cursor: pointer;
-  background: #fafbfc;
+  background: var(--bg);
   transition: border-color 120ms, background-color 120ms;
 }
 
 .uploader:hover,
 .uploader-drag {
   border-color: var(--accent);
-  background: #f2f6fe;
+  background: var(--selected);
 }
 
 .uploader-disabled {
@@ -946,12 +1026,12 @@ summary:focus-visible {
 }
 
 .tool-row:hover {
-  background: #f9fafb;
+  background: var(--bg);
 }
 
 .tool-row-selected {
   border-color: var(--accent);
-  background: #eff6ff;
+  background: var(--selected);
 }
 
 .tool-color-dot {
@@ -970,13 +1050,13 @@ summary:focus-visible {
   font-size: 13px;
   color: var(--text);
   padding: 0.2rem 0.35rem;
-  border-radius: 6px;
+  border-radius: var(--radius);
   transition: border-color 120ms, background-color 120ms;
 }
 
 .tool-row-name:hover,
 .component-row-name:hover {
-  background: #f3f4f6;
+  background: var(--surface-2);
 }
 
 .tool-row-name:focus,
@@ -1001,7 +1081,7 @@ summary:focus-visible {
   align-items: center;
   justify-content: center;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: transparent;
   color: var(--muted);
   font-size: 16px;
@@ -1020,7 +1100,7 @@ summary:focus-visible {
 }
 
 .row-remove-btn:hover {
-  background: #fee2e2;
+  background: var(--danger-soft);
   color: var(--danger);
 }
 
@@ -1067,12 +1147,12 @@ summary:focus-visible {
 }
 
 .component-row:hover {
-  background: #f9fafb;
+  background: var(--bg);
 }
 
 .component-row-selected {
   border-color: var(--success);
-  background: #f0fdf4;
+  background: var(--success-soft);
 }
 
 .component-row-clearance {
@@ -1082,7 +1162,7 @@ summary:focus-visible {
   font-size: 12px;
   padding: 0 0.3rem;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: var(--surface);
   color: var(--text);
 }
@@ -1105,7 +1185,7 @@ summary:focus-visible {
   flex-direction: column;
   gap: 0.5rem;
   padding: 0.6rem;
-  background: #fafbfc;
+  background: var(--bg);
   border-radius: var(--radius);
   border: 1px solid var(--border);
 }
@@ -1156,7 +1236,7 @@ summary:focus-visible {
   flex-direction: column;
   gap: 0.5rem;
   padding: 0.6rem;
-  background: #fafbfc;
+  background: var(--bg);
   border-radius: var(--radius);
   border: 1px solid var(--border);
 }
