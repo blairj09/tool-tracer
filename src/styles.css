@@ -1,33 +1,72 @@
-/* Palette and type follow jamesblair.me (see its css/tokens.css), so the tool
-   reads as part of the site when served at jamesblair.me/tools/tool-tracer/.
+/* Theming: ToolTrace ships neutral and reads the open tool contract (--tool-*).
+   A host restyles it by loading a sheet that sets those variables. index.html
+   links /brand/brand.css, which jamesblair.me serves when it proxies the tool
+   and which 404s elsewhere, leaving these neutral defaults.
    Outline colours in components/palette.ts stay distinct on purpose. */
 :root {
-  color-scheme: light;
-  --paper: #f9f9f5;
-  --ink: #24251f;
-  --citron: #e8ed62;
-  --citron-ink: #4f541d;
-  --citron-soft: #f4f6c8;
-  --olive: #353a22;
-  --rust: #a53620;
-  --focus: #8a3b22;
-
-  --bg: var(--paper);
-  --surface: #ffffff;
-  --surface-2: #ebebe5;
-  --text: var(--ink);
-  --muted: #626459;
-  --border: #c7c8bd;
-  --border-strong: #9a9c8d;
-  --accent: var(--ink);
-  --accent-hover: var(--citron-ink);
-  --success: #4f6b1d;
-  --danger: var(--rust);
-  --radius: 2px;
-  --radius-lg: 2px;
+  color-scheme: light dark;
+  /* Neutral defaults, light */
+  --n-bg: #ffffff;
+  --n-fg: #1f2328;
+  --n-muted: #59636e;
+  --n-surface: #f6f8fa;
+  --n-card: #ffffff;
+  --n-line: #d1d9e0;
+  --n-field-line: #818b98;
+  --n-accent: #0969da;
+  --n-accent-fg: #ffffff;
+  --n-accent-line: #0550ae;
+  --n-accent-hover: #0860ca;
+  --n-danger: #cf222e;
+  --n-success: #1a7f37;
+  --n-focus: #0969da;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --n-bg: #0d1117;
+    --n-fg: #e6edf3;
+    --n-muted: #9198a1;
+    --n-surface: #151b23;
+    --n-card: #0d1117;
+    --n-line: #3d444d;
+    --n-field-line: #656c76;
+    --n-accent: #4493f8;
+    --n-accent-fg: #0d1117;
+    --n-accent-line: #1f6feb;
+    --n-accent-hover: #539bf5;
+    --n-danger: #f85149;
+    --n-success: #3fb950;
+    --n-focus: #4493f8;
+  }
+}
+:root {
+  --bg: var(--tool-bg, var(--n-bg));
+  --text: var(--tool-fg, var(--n-fg));
+  --muted: var(--tool-muted, var(--n-muted));
+  --surface: var(--tool-card, var(--n-card));
+  --surface-2: var(--tool-surface, var(--n-surface));
+  --border: var(--tool-line, var(--n-line));
+  --border-strong: var(--tool-field-line, var(--tool-line, var(--n-field-line)));
+  /* Strong neutral fill for secondary actions. */
+  --accent: var(--text);
+  --accent-hover: var(--muted);
+  /* The main action. One per view. */
+  --action: var(--tool-accent, var(--n-accent));
+  --action-fg: var(--tool-accent-fg, var(--n-accent-fg));
+  --action-line: var(--tool-accent-line, var(--n-accent-line));
+  --action-hover: var(--tool-accent-hover, var(--n-accent-hover));
+  --selected: color-mix(in srgb, var(--action) 22%, var(--surface));
+  --danger: var(--tool-danger, var(--n-danger));
+  --danger-soft: color-mix(in srgb, var(--danger) 12%, var(--surface));
+  --success: var(--n-success);
+  --success-soft: color-mix(in srgb, var(--success) 12%, var(--surface));
+  --focus: var(--tool-focus, var(--n-focus));
+  --focus-offset: var(--tool-focus-offset, 3px);
+  --radius: var(--tool-radius, 6px);
+  --radius-lg: var(--tool-radius, 8px);
   --shadow-sm: none;
 
-  font-family: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--tool-font, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
   font-size: 14px;
   line-height: 1.4;
 }
@@ -65,12 +104,12 @@ button {
 }
 
 a {
-  color: var(--citron-ink);
+  color: var(--text);
 }
 
 ::selection {
-  background: var(--citron);
-  color: var(--ink);
+  background: var(--action);
+  color: var(--action-fg);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -83,7 +122,7 @@ a {
 
 .app-shell {
   display: grid;
-  grid-template-rows: 56px 1fr auto;
+  grid-template-rows: 48px 1fr auto auto;
   height: 100%;
 }
 
@@ -107,91 +146,48 @@ a {
   }
 }
 
-/* --- Header ---
-   Mirrors the jamesblair.me site header: the "James Blair." wordmark links
-   home, the tool name sits beside it, and a link returns to Projects. */
+/* --- Header and credit footer ---
+   The tool shows its own name only, never a host site's header. The footer
+   credits the author and links the source. */
 
 .app-header {
-  height: 56px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
   padding: 0 1.25rem;
   border-bottom: 1px solid var(--border);
-  background: var(--paper);
-}
-
-.app-brand {
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
-  min-width: 0;
-}
-
-.wordmark {
-  color: var(--ink);
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.2;
-  text-decoration: none;
-  white-space: nowrap;
+  background: var(--bg);
 }
 
 .app-header h1 {
   font-size: 15px;
   font-weight: 600;
   margin: 0;
-  padding-left: 0.75rem;
-  border-left: 1px solid var(--border);
   letter-spacing: -0.01em;
-  white-space: nowrap;
 }
 
-.app-header-actions {
+.app-credit {
   display: flex;
-  align-items: center;
-  gap: 0.75rem;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  padding: 0.4rem 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 12px;
 }
 
-.app-nav-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 44px;
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 500;
-  text-decoration: none;
+.app-credit a {
+  color: inherit;
+  text-underline-offset: 3px;
 }
 
-.app-nav-link:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+.app-credit a:hover {
+  color: var(--text);
 }
 
-.app-nav-link svg {
-  width: 14px;
-  height: 14px;
-}
-
-.wordmark:focus-visible,
-.app-nav-link:focus-visible,
 a:focus-visible {
   outline: 3px solid var(--focus);
-  outline-offset: 4px;
-}
-
-@media (max-width: 520px) {
-  .app-header {
-    padding: 0 0.85rem;
-  }
-
-  .wordmark {
-    font-size: 17px;
-  }
+  outline-offset: var(--focus-offset);
 }
 
 .marker-badge {
@@ -215,7 +211,7 @@ a:focus-visible {
 
 .btn:hover {
   border-color: var(--border-strong);
-  background: var(--paper);
+  background: var(--bg);
 }
 
 .btn:disabled {
@@ -229,20 +225,18 @@ a:focus-visible {
 }
 
 .btn.primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--paper);
+  background: var(--action);
+  border-color: var(--action-line);
+  color: var(--action-fg);
   font-weight: 500;
 }
 
 .btn.primary:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
+  background: var(--action-hover);
 }
 
 .btn.primary:disabled:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--action);
 }
 
 /* Tertiary text-only button: "Copy SVG", "Reset layout", "Use manual scale",
@@ -252,7 +246,7 @@ a:focus-visible {
   padding: 0 0.3rem;
   border: none;
   background: transparent;
-  color: var(--citron-ink);
+  color: var(--text);
   font-size: 13px;
   font-weight: 500;
   text-decoration: underline;
@@ -262,7 +256,7 @@ a:focus-visible {
 }
 
 .link-btn:hover {
-  color: var(--ink);
+  color: var(--text);
   text-decoration-thickness: 2px;
   text-decoration: underline;
 }
@@ -278,7 +272,7 @@ input:focus-visible,
 select:focus-visible,
 summary:focus-visible {
   outline: 3px solid var(--focus);
-  outline-offset: 2px;
+  outline-offset: var(--focus-offset);
 }
 
 /* --- Toggle (pill) & Segmented control --- */
@@ -305,14 +299,14 @@ summary:focus-visible {
 }
 
 .toggle-on {
-  background: var(--citron);
-  border-color: #8f953d;
-  color: var(--ink);
+  background: var(--action);
+  border-color: var(--action-line);
+  color: var(--action-fg);
 }
 
 .toggle-on:hover {
-  background: #d5db50;
-  border-color: #8f953d;
+  background: var(--action-hover);
+  border-color: var(--action-line);
 }
 
 .toggle:disabled {
@@ -343,8 +337,8 @@ summary:focus-visible {
 }
 
 .segmented-option-active {
-  background: var(--citron);
-  color: var(--ink);
+  background: var(--action);
+  color: var(--action-fg);
   font-weight: 600;
 }
 
@@ -416,7 +410,7 @@ summary:focus-visible {
   gap: 0.6rem;
   padding: 0.6rem 0.75rem;
   border-bottom: 1px solid var(--border);
-  background: var(--paper);
+  background: var(--bg);
 }
 
 .capture-controls {
@@ -463,7 +457,7 @@ summary:focus-visible {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--citron-ink);
+  color: var(--text);
 }
 
 .mode-bar-hint {
@@ -521,7 +515,7 @@ summary:focus-visible {
 
 .zoom-btn:hover {
   border-color: var(--border-strong);
-  background: var(--paper);
+  background: var(--bg);
 }
 
 .zoom-btn-pct {
@@ -626,7 +620,7 @@ summary:focus-visible {
   top: 8px;
   z-index: 5;
   max-width: calc(100% - 16px);
-  background: #f7e6df;
+  background: var(--danger-soft);
   color: var(--danger);
   font-size: 12px;
   margin: 0;
@@ -711,12 +705,12 @@ summary:focus-visible {
 }
 
 .pill-good {
-  background: #eef1d6;
+  background: var(--success-soft);
   color: var(--success);
 }
 
 .pill-bad {
-  background: #f7e6df;
+  background: var(--danger-soft);
   color: var(--danger);
 }
 
@@ -900,14 +894,14 @@ summary:focus-visible {
   border-radius: var(--radius);
   padding: 0 0.75rem;
   cursor: pointer;
-  background: var(--paper);
+  background: var(--bg);
   transition: border-color 120ms, background-color 120ms;
 }
 
 .uploader:hover,
 .uploader-drag {
   border-color: var(--accent);
-  background: var(--citron-soft);
+  background: var(--selected);
 }
 
 .uploader-disabled {
@@ -1032,12 +1026,12 @@ summary:focus-visible {
 }
 
 .tool-row:hover {
-  background: var(--paper);
+  background: var(--bg);
 }
 
 .tool-row-selected {
   border-color: var(--accent);
-  background: var(--citron-soft);
+  background: var(--selected);
 }
 
 .tool-color-dot {
@@ -1106,7 +1100,7 @@ summary:focus-visible {
 }
 
 .row-remove-btn:hover {
-  background: #f1d5ca;
+  background: var(--danger-soft);
   color: var(--danger);
 }
 
@@ -1153,12 +1147,12 @@ summary:focus-visible {
 }
 
 .component-row:hover {
-  background: var(--paper);
+  background: var(--bg);
 }
 
 .component-row-selected {
   border-color: var(--success);
-  background: #eef1d6;
+  background: var(--success-soft);
 }
 
 .component-row-clearance {
@@ -1191,7 +1185,7 @@ summary:focus-visible {
   flex-direction: column;
   gap: 0.5rem;
   padding: 0.6rem;
-  background: var(--paper);
+  background: var(--bg);
   border-radius: var(--radius);
   border: 1px solid var(--border);
 }
@@ -1242,7 +1236,7 @@ summary:focus-visible {
   flex-direction: column;
   gap: 0.5rem;
   padding: 0.6rem;
-  background: var(--paper);
+  background: var(--bg);
   border-radius: var(--radius);
   border: 1px solid var(--border);
 }

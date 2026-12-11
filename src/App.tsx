@@ -857,20 +857,7 @@ function App() {
   return (
     <div className="app-shell">
       <header className="app-header">
-        <div className="app-brand">
-          <a className="wordmark" href="https://jamesblair.me/" aria-label="James Blair, home">
-            James Blair.
-          </a>
-          <h1>ToolTrace</h1>
-        </div>
-        <nav className="app-header-actions" aria-label="Site">
-          <a className="app-nav-link" href="https://jamesblair.me/projects/">
-            All projects
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-              <path d="M5 19 19 5M5 5h14v14" />
-            </svg>
-          </a>
-        </nav>
+        <h1>ToolTrace</h1>
       </header>
 
       <main className="stage">
@@ -981,6 +968,13 @@ function App() {
         onCopySvg={handleCopySvg}
         copyStatus={copyStatus}
       />
+      <footer className="app-credit">
+        <span>
+          Made by <a href="https://jamesblair.me/">James Blair</a>
+        </span>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/blairj09/tool-tracer">Source</a>
+      </footer>
     </div>
   )
 }
